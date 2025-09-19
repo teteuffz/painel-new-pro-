@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEW PRO HEADTRICK / FREE FIRE 1.109.x</title>
+<style>
+body { margin:0; padding:0; background:#0d0d0d; font-family: Arial, sans-serif; color:white; }
+.container { width:90%; max-width:420px; background:#0d0d0d; border-radius:6px; border:1px solid #333; overflow:hidden; margin:20px auto; position: relative; }
+.header { background:#cc0000; color:white; font-weight:bold; text-align:center; padding:8px; font-size:14px; position: relative; }
+.close-btn { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); color: white; font-weight: bold; cursor: pointer; font-size: 14px; padding: 0 6px; }
+.close-btn:hover { color: #ff1a1a; }
+.tabs { display:flex; justify-content:space-around; background:#0d0d0d; border-bottom:1px solid #333; }
+.tab { flex:1; text-align:center; padding:8px 0; cursor:pointer; background:#cc0000; color:white; font-weight:bold; font-size:13px; border-right:1px solid #0d0d0d; transition:background 0.2s; }
+.tab:last-child { border-right:none; }
+.tab.active { background:#ff1a1a; }
+.content { display:none; padding:10px; color:white; font-size:13px; position:relative; }
+.content.active { display:block; }
+.option { display:flex; align-items:center; background:#1a1a1a; padding:6px 10px; border-bottom:1px solid #333; margin:0; }
+.option input { margin-right:8px; transform:scale(1.2); accent-color:#cc0000; }
+.option label { flex:1; color:#ddd; font-size:13px; }
+.slider-container { margin:6px 0; }
+.slider { -webkit-appearance: none; width: 100%; height: 10px; background: #333; outline: none; border: 1px solid #555; --value:0%; }
+.slider::-webkit-slider-runnable-track { height: 10px; background: linear-gradient(to right, #ff1a1a var(--value), #333 var(--value)); }
+.slider::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 12px; background: #ff1a1a; cursor: pointer; border: none; margin-top: -1px; }
+.dropdown { width: 100%; padding: 6px 10px; margin:2px 0; background: #1a1a1a; color: #ddd; border: 1px solid #333; font-size: 13px; font-weight: bold; appearance: none; cursor: pointer; }
+.dropdown:focus { outline: none; border-color: #ff1a1a; background: #111; }
+.accordion { background:#1a1a1a; color:white; cursor:pointer; padding:10px; width:100%; border:none; text-align:left; font-size:13px; font-weight:bold; border-bottom:1px solid #333; }
+.accordion.active { background:#ff1a1a; }
+.panel { padding:0 8px; display:none; overflow:hidden; background:#111; }
+#fovCanvas { position:absolute; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:0; }
+#injectBtn { width: 100%; padding: 8px; background: linear-gradient(90deg, #cc0000, #ff1a1a); color: white; border: none; font-weight: bold; margin-top: 5px; cursor: pointer; box-shadow: 0 0 10px #ff1a1a; transition: transform 0.2s, box-shadow 0.2s; }
+#injectBtn:hover { transform: scale(1.05); box-shadow:0 0 20px #ff1a1a, 0 0 40px #cc0000; }
+.aura { animation: auraPulse 1s infinite; border:1px solid #ff1a1a; box-shadow:0 0 20px #ff1a1a, 0 0 40px #cc0000; }
+@keyframes auraPulse { 0%{box-shadow:0 0 5px #ff1a1a,0 0 10px #cc0000;} 50%{box-shadow:0 0 20px #ff1a1a,0 0 40px #cc0000;} 100%{box-shadow:0 0 5px #ff1a1a,0 0 10px #cc0000;} }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    NEW PRO HEADTRICK / FREE FIRE 1.109.x
+    <span class="close-btn" id="closeBtn">X</span>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" data-tab="aimbot">Aimbot</div>
+    <div class="tab" data-tab="config">Config</div>
+    <div class="tab" data-tab="trick">Trick</div>
+    <div class="tab" data-tab="bypass">Bypass</div>
+    <div class="tab" data-tab="extra">Extra</div>
+  </div>
+
+  <!-- AIMBOT -->
+  <div class="content active" id="aimbot">
+    <div class="option"><input type="checkbox"><label>Ativar HeadTrick External</label></div>
+    <div class="option"><input type="checkbox"><label>Reduces Shaking</label></div>
+    <div class="option"><input type="checkbox"><label>Sensitivity Optimization</label></div>
+    <select class="dropdown"><option>Auxilio Head</option><option>Auxilio Neck</option></select>
+    <select class="dropdown"><option>Prioridade: Cabeça</option><option>Prioridade: Pescoço</option><option>Prioridade: Peito</option></select>
+    <canvas id="fovCanvas"></canvas>
+    <div class="slider-container"><input type="range" id="fovRange" class="slider" min="0" max="100" value="30"><span id="fovValue">Fov 30</span></div>
+    <div class="slider-container"><input type="range" id="sensXRange" class="slider" min="0" max="100" value="50"><span id="sensXValue">Sensibilidade Touch X 50</span></div>
+    <div class="slider-container"><input type="range" id="sensYRange" class="slider" min="0" max="100" value="50"><span id="sensYValue">Sensibilidade Touch Y 50</span></div>
+  </div>
+
+  <!-- CONFIG -->
+  <div class="content" id="config">
+    <div class="option"><input type="checkbox"><label>Auto Headshot</label></div>
+    <div class="option"><input type="checkbox"><label>Recoil Control</label></div>
+    <div class="option"><input type="checkbox"><label>Strafe Auto</label></div>
+    <div class="option"><input type="checkbox"><label>Esp aim</label></div>
+  </div>
+
+  <!-- TRICK -->
+  <div class="content" id="trick">
+    <button class="accordion">Trick Functions</button>
+    <div class="panel">
+      <div class="option"><input type="checkbox"><label>120 FPS</label></div>
+      <div class="option"><input type="checkbox"><label>Trick HEAD</label></div>
+    </div>
+    <button class="accordion">Auxilio Functions</button>
+    <div class="panel">
+      <div class="option"><input type="checkbox"><label>Auxilio Recuo</label></div>
+      <div class="option"><input type="checkbox"><label>Auxilio Scope</label></div>
+    </div>
+  </div>
+
+  <!-- BYPASS -->
+  <div class="content" id="bypass">
+    <div class="option"><input type="checkbox"><label>Anti-Ban</label></div>
+    <div class="option"><input type="checkbox"><label>Anti-Black</label></div>
+    <div class="option"><input type="checkbox"><label>Anti-detected</label></div>
+    <div class="option"><input type="checkbox"><label>Bypass</label></div>
+  </div>
+
+  <!-- EXTRA -->
+  <div class="content" id="extra">
+    <p><b>Modelo:</b> iPhone</p>
+    <p><b>Developer:</b> wilderxff</p>
+    <p><b>Suporte:</b> T/</p>
+    <p><b>Versão:</b> 1.109.x</p>
+    <button id="injectBtn">Injetar</button>
+  </div>
+</div>
+
+<script>
+// Tabs fix
+const tabs=document.querySelectorAll('.tab');
+const contents=document.querySelectorAll('.content');
+tabs.forEach(tab=>{
+  tab.addEventListener('click',()=>{
+    tabs.forEach(t=>t.classList.remove('active'));
+    contents.forEach(c=>c.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById(tab.dataset.tab).classList.add('active');
+  });
+});
+
+// Sliders + FOV
+const fovRange=document.getElementById("fovRange");
+const fovValue=document.getElementById("fovValue");
+const sensXRange=document.getElementById("sensXRange");
+const sensXValue=document.getElementById("sensXValue");
+const sensYRange=document.getElementById("sensYRange");
+const sensYValue=document.getElementById("sensYValue");
+const canvas=document.getElementById("fovCanvas");
+const ctx=canvas.getContext("2d");
+
+function resizeCanvas(){
+  canvas.width=document.getElementById("aimbot").clientWidth;
+  canvas.height=document.getElementById("aimbot").clientHeight;
+  drawFovCircle();
+}
+window.addEventListener('resize',resizeCanvas);
+resizeCanvas();
+
+function drawFovCircle(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  const maxRadius=Math.min(canvas.width,canvas.height)/2.5;
+  const radius=maxRadius*(fovRange.value/100);
+  ctx.beginPath();
+  ctx.arc(canvas.width/2,canvas.height/2,radius,0,2*Math.PI);
+  ctx.strokeStyle="#FF0000";
+  ctx.lineWidth=2;
+  ctx.stroke();
+}
+
+fovRange.addEventListener("input",()=>{
+  fovValue.textContent="Fov "+fovRange.value;
+  drawFovCircle();
+});
+sensXRange.addEventListener("input",()=>{sensXValue.textContent="Sensibilidade Touch X "+sensXRange.value;});
+sensYRange.addEventListener("input",()=>{sensYValue.textContent="Sensibilidade Touch Y "+sensYRange.value;});
+
+// Accordion
+document.querySelectorAll(".accordion").forEach(a=>{
+  a.addEventListener("click",function(){
+    this.classList.toggle("active");
+    const panel=this.nextElementSibling;
+    panel.style.display=panel.style.display==="block"?"none":"block";
+  });
+});
+
+// Close
+document.getElementById("closeBtn").addEventListener("click",()=>{document.querySelector(".container").style.display="none";});
+
+// Inject animation
+const injectBtn=document.getElementById("injectBtn");
+const container=document.querySelector(".container");
+injectBtn.addEventListener("click",()=>{
+  container.classList.add("aura");
+  injectBtn.textContent="Injetando...";
+  setTimeout(()=>{
+    injectBtn.textContent="Injetado!";
+    setTimeout(()=>{
+      container.classList.remove("aura");
+      injectBtn.textContent="Injetar";
+    },2000);
+  },2000);
+});
+</script>
+</body>
+</html>
